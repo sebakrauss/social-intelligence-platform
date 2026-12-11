@@ -1,7 +1,7 @@
 /**
  * Static job-foundation guards (Step 3), run in every CI build without a database or vendor account.
  *
- *   supply chain   — the runtime SDK is pinned exactly; every resolved `ws` is ≥ 8.21.0 through the pinned
+ *   supply chain   — the runtime SDK is pinned exactly; every resolved `ws` is ≥ 8.23.0 through the pinned
  *                    override; the Trigger.dev CLI is never part of the repository dependency tree
  *   credentials    — the jobs deployment never reads the web or migration credentials; the web never reads
  *                    the worker/system credentials; Trigger.dev configuration is names-only
@@ -19,7 +19,7 @@ const root = path.resolve(import.meta.dirname, "../..");
 const json = (file: string): Record<string, unknown> => JSON.parse(readFileSync(path.join(root, file), "utf8")) as Record<string, unknown>;
 
 const PRODUCTION_ROOTS = ["app", "ui", "server", "domain", "modules", "platform", "integrations", "ai", "mutations", "jobs", "trigger.config.ts", "trigger.integration.config.ts"];
-const WS_MINIMUM = [8, 21, 0] as const;
+const WS_MINIMUM = [8, 23, 0] as const;
 
 function atLeast(version: string, minimum: readonly [number, number, number]): boolean {
   const parts = version.split(/[.+-]/).slice(0, 3).map(Number);
@@ -38,8 +38,8 @@ describe("job runtime supply chain", () => {
     expect(manifest.dependencies["@trigger.dev/sdk"]).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
-  it("pins the ws override and every resolved ws is at least 8.21.0", () => {
-    expect(manifest.overrides?.["ws"]).toBe("8.21.0");
+  it("pins the ws override and every resolved ws is at least 8.23.0", () => {
+    expect(manifest.overrides?.["ws"]).toBe("8.23.0");
     const resolved = Object.entries(lock.packages).filter(([key]) => /(^|\/)node_modules\/ws$/.test(key));
     expect(resolved.length).toBeGreaterThan(0);
     for (const [key, entry] of resolved) expect(atLeast(entry.version ?? "0.0.0", WS_MINIMUM), `${key}@${entry.version ?? "?"}`).toBe(true);

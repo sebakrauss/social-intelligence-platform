@@ -163,7 +163,7 @@ The Trigger.dev **CLI is not a repository dependency**. Run it only as a pinned,
 (`npx trigger.dev@4.7.2 …`), e.g. `npx trigger.dev@4.7.2 login` once for your own CLI session; a paired release
 receives the pinned executable's absolute path as `--cli`. The repository
 itself must stay `npm audit` clean; a guard fails CI if the CLI enters the dependency tree or if any resolved
-`ws` is below 8.21.0 (pinned through `overrides`).
+`ws` is below 8.23.0 (pinned through `overrides`).
 
 ## Providers
 

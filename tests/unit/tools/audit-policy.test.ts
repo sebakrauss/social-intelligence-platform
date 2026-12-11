@@ -170,10 +170,10 @@ describe("the repository's exception record and CI wiring", () => {
   it("no global minimatch override and no audit configuration; only the DEPS-01 override scoped to typescript-estree", () => {
     const pkg = JSON.parse(code("package.json")) as { overrides?: Record<string, unknown>; scripts: Record<string, string> };
     // A top-level "minimatch" override would also force eslint / eslint-plugin-react onto minimatch 11, which crashes ESLint (H7-D1b-sec0).
-    expect(pkg.overrides).toEqual({ ws: "8.21.0", zod: "4.6.7", "@typescript-eslint/typescript-estree": { minimatch: "11.0.9" } });
+    expect(pkg.overrides).toEqual({ ws: "8.23.0", zod: "4.6.7", "@typescript-eslint/typescript-estree": { minimatch: "11.0.10" } });
     const lock = JSON.parse(code("package-lock.json")) as { packages: Record<string, { version?: string }> };
     expect(lock.packages["node_modules/minimatch"]?.version).toBe("3.1.5");
-    expect(lock.packages["node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"]?.version).toBe("11.0.9");
+    expect(lock.packages["node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"]?.version).toBe("11.0.10");
     expect(pkg.scripts["audit"]).toBe("npm audit");
     expect(() => code(".npmrc")).toThrow();
   });
